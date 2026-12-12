@@ -1,0 +1,783 @@
+---
+layout: post
+title: 'Digitalization of Small and Medium-Sized Generation Companies: Integrating Heterogeneous Generating Assets, Unified Analytics, and Grid-Operator Interaction'
+date: '2026-12-12'
+author: Gelassen
+tags: distributed generation, energy, digitalization, systems integration, SCADA, EMS, industrial analytics, energy management, open source, russia
+modified_time: '2026-12-12'
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/general.css" />
+    <script type="text/javascript" async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+  </head>
+  <body>
+    <article>
+
+      <!-- ========== SUMMARY ========== -->
+      <section>
+        <h3>Summary</h3>
+
+        <p>
+          A preliminary analysis identifies a potential opportunity for an independent systems
+          integrator capable of combining solutions from different vendors and taking
+          responsibility for the integrity of the overall result. Existing suppliers offer
+          mature solutions for individual functional areas, but whether a ready-made offering
+          covers the full range of needs of small generation companies requires further
+          investigation.
+        </p>
+
+        <p>
+          A customer generally needs not several disconnected software products, but an
+          integrated solution: a unified view of asset status, transparent generation economics,
+          and — where necessary — reliable information exchange with external organizations.
+          None of the products reviewed covers this entire range out of the box.
+        </p>
+
+        <p>
+          The range of existing commercial and open-source solutions is extensive. Making an
+          informed architectural choice for a particular customer therefore requires months of
+          focused work to examine limitations, drivers, compatibility, and deployment economics.
+          Confidence in the ability to deliver such a solution must be demonstrated through a
+          pilot at a real facility.
+        </p>
+
+        <p>
+          At the initial stage, a partner is needed who can provide access to small generation
+          companies within its network and — if the repeatability of the need is confirmed —
+          finance a limited preliminary R&amp;D phase. Reusable results from this work could be
+          applied to subsequent projects, reducing the cost of each new deployment.
+        </p>
+      </section>
+
+      <!-- ========== 1. THE PROBLEM ========== -->
+      <section>
+        <h3>1. The Problem</h3>
+
+        <p>
+          At an energy session of an industry forum, an important issue facing small distributed
+          generation companies was highlighted: the need to integrate heterogeneous generating
+          assets, provide a unified dashboard showing the overall state of operations, and —
+          in some cases — exchange information with the grid operator.
+        </p>
+
+        <p>
+          Energy is a new applied domain for the author. A comprehensive investigation is
+          therefore required, covering:
+        </p>
+
+        <ul>
+          <li>potential market size;</li>
+          <li>the full range of problems faced by a generation company;</li>
+          <li>domestic commercial solutions;</li>
+          <li>Russian and international open-source solutions;</li>
+          <li>a problem-to-solution mapping matrix;</li>
+          <li>potential government support measures;</li>
+          <li>financial models and total cost of ownership;</li>
+          <li>the feasibility of phased implementation.</li>
+        </ul>
+
+        <p>
+          The primary objective is to identify the range of problems faced by a potential
+          customer and develop an approach to an integrated solution without tying it to any
+          particular vendor. Technology choices in each project should be justified rather than
+          predetermined.
+        </p>
+
+        <p>
+          Larger organizations usually address the need for a unified information environment
+          through multilayer systems built on industrial platforms, with substantial
+          customization and strong in-house or continuously retained integration expertise.
+          For smaller companies, this approach is generally beyond their economic and
+          organizational reach.
+        </p>
+      </section>
+
+      <!-- ========== 2. POTENTIAL MARKET SIZE ========== -->
+      <section>
+        <h3>2. Potential Market Size</h3>
+
+        <p>
+          According to estimates by the Association of Small Energy (ASE), the total installed
+          capacity of distributed generation in Russia reached 38–39 GW by January 2026,
+          representing approximately 14–15% of the country's total installed generation
+          capacity. An estimated 1.77–2.31 GW was commissioned in 2025. Annual additions in
+          2026–2027 are forecast at approximately 2.1–2.6 GW, with total capacity expected to
+          reach around 45 GW by the end of 2027.
+        </p>
+
+        <p>
+          The approximate breakdown of capacity additions in 2025 was as follows: gas-piston
+          plants, 700–900 MW; large industrial gas-fired thermal power plants, 450–600 MW;
+          diesel generation, 320–380 MW; and renewables, 230–330 MW. The Russian Industry
+          Reference Book ITS 48-2023 cited more than 50,000 small distributed-generation
+          facilities. This figure describes the overall population of facilities; it does not
+          represent the number of independent companies or the size of the addressable market.
+        </p>
+
+        <p>
+          It is important to distinguish between these concepts. The 38–39 GW figure represents
+          the total installed capacity of distributed generation. The segment consisting of
+          small and medium-sized generation companies with heterogeneous asset portfolios and
+          an actual need for an integration solution is only part of this broader market.
+          Large industrial power plants and simple standalone units have different requirements.
+        </p>
+
+        <p><strong>Segmentation by the likelihood of needing an integration solution:</strong></p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Segment</th>
+              <th>Characteristics</th>
+              <th>Likelihood of need</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>One small unit</td>
+              <td>One generator, straightforward operation</td>
+              <td>Low</td>
+            </tr>
+            <tr>
+              <td>Several similar units</td>
+              <td>Several gas-piston or diesel generator sets of the same type</td>
+              <td>Medium</td>
+            </tr>
+            <tr>
+              <td>Several heterogeneous units</td>
+              <td>Different manufacturers and technologies</td>
+              <td>High</td>
+            </tr>
+            <tr>
+              <td>Generation + storage + external grid</td>
+              <td>Complex energy infrastructure</td>
+              <td>Very high</td>
+            </tr>
+            <tr>
+              <td>Geographically distributed facilities</td>
+              <td>Centralized management of an asset portfolio</td>
+              <td>Very high</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>
+          The monetary estimate is a scenario-based hypothesis, not an established market size.
+          If we provisionally assume that the addressable segment represents 2–5% of the
+          facility base, and that the average project budget — covering assessment, monitoring,
+          basic analytics, and integration — is RUB 1–3 million per company or portfolio, the
+          resulting arithmetic gives an indicative cumulative volume of approximately RUB
+          1–7.5 billion. The lower bound is 50,000 × 2% × RUB 1 million = RUB 1 billion; the
+          upper bound is 50,000 × 5% × RUB 3 million = RUB 7.5 billion.
+        </p>
+
+        <p>
+          These figures must not be interpreted as an established addressable market. One owner
+          may operate several facilities that can be served by a single system, while the share
+          of companies with both a confirmed need and the willingness to invest is unknown.
+        </p>
+
+        <p>
+          A more reliable estimate requires data on the number of independent owners; the number
+          of facilities and units within each portfolio; the share of heterogeneous asset
+          portfolios; the share of companies with a confirmed need and an available budget; the
+          average project budget per company or portfolio; and the share of projects realistically
+          accessible to a single integrator. Until such data is obtained, the monetary estimate
+          remains a scenario-based hypothesis.
+        </p>
+      </section>
+
+      <!-- ========== 3. CUSTOMER PROBLEMS ========== -->
+      <section>
+        <h3>3. The Full Range of Problems Facing a Generation Company</h3>
+
+        <p>
+          The profile of a potential customer can be organized around four groups of problems.
+          These should form the basis for the technical specification and the problem-to-solution
+          mapping matrix.
+        </p>
+
+        <h4>3.1. Operations</h4>
+        <ul>
+          <li>
+            Equipment from different manufacturers — gas-piston units, diesel generator sets,
+            gas turbines, renewables, and energy storage systems — using different controllers
+            and protocols.
+          </li>
+          <li>
+            Separate manufacturer-specific monitoring systems, resulting in no unified view of
+            asset status.
+          </li>
+          <li>
+            Data collected manually from multiple sources or through disconnected interfaces.
+          </li>
+          <li>
+            Risk of data loss and difficulty reconstructing the operating history.
+          </li>
+        </ul>
+
+        <h4>3.2. Economics</h4>
+        <ul>
+          <li>
+            Lack of transparency regarding the actual cost of in-house generation, including
+            fuel, maintenance, downtime, and depreciation.
+          </li>
+          <li>
+            Comparison with external electricity supply and assessment of operating modes,
+            taking into account the cost structure on both sides.
+          </li>
+          <li>
+            Efficiency of capacity utilization, fuel consumption, and the impact of operating
+            modes on equipment service life.
+          </li>
+          <li>
+            Accounting for downtime and maintenance costs.
+          </li>
+        </ul>
+
+        <h4>3.3. Control and Management Levels</h4>
+
+        <p>
+          The different levels must be clearly distinguished. For an initial project, the
+          recommended scope is limited to levels 1–2. Moving to automated control should be
+          treated as a separate stage.
+        </p>
+
+        <ol>
+          <li>Data collection and monitoring: status, alarms, and operating history.</li>
+          <li>Analytical recommendations for the operator: balance, deviations, and priorities.</li>
+          <li>
+            Automated operating-mode control: requires a separate assessment of safety,
+            reliability, and responsibility.
+          </li>
+          <li>
+            Direct control of equipment and protection systems: a critical control loop that is
+            outside the integrator's baseline offering unless there are specific grounds for
+            including it.
+          </li>
+        </ol>
+
+        <h4>3.4. External Interaction</h4>
+
+        <p>
+          "Integration with Rosseti" — Russia's electric grid holding — is not a single task.
+          It covers several different types of interaction, each with its own recipient and
+          purpose. None should be made a mandatory part of the baseline solution before the
+          specific customer's needs have been assessed.
+        </p>
+
+        <ul>
+          <li>Transmission of telemetry and operating data to the grid operator.</li>
+          <li>
+            Information exchange with the System Operator of the Unified Energy System, where
+            applicable regulatory thresholds are met.
+          </li>
+          <li>Commercial or technical metering.</li>
+          <li>Preparation of reports and compliance with industry data-exchange formats.</li>
+          <li>Other corporate or analytical interfaces used by the grid company.</li>
+        </ul>
+
+        <p>
+          The 5 MW regulatory threshold sometimes cited in connection with Ministry of Energy
+          Order No. 1340 requires a separate legal and technical review: the full title of the
+          act, the specific obligation, the categories of facilities covered, and the current
+          version of the regulation must all be verified. This threshold should not be treated
+          as a universal boundary for the applicability of all information-exchange
+          requirements.
+        </p>
+      </section>
+
+      <!-- ========== 4. DOMESTIC COMMERCIAL SOLUTIONS ========== -->
+      <section>
+        <h3>4. Domestic Commercial Solutions</h3>
+
+        <p>
+          The following list is an initial map of the market, not a ranking. An informed choice
+          requires applying the evaluation criteria described in Section 6 and assessing the
+          specific facility.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Solution</th>
+              <th>Vendor</th>
+              <th>Brief comment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>РСДУ5</td>
+              <td>EMA LLC</td>
+              <td>
+                Industrial distributed dispatch-control system. Listed in the Russian software
+                registry. Its economics for small facilities require further assessment.
+              </td>
+            </tr>
+            <tr>
+              <td>TRACE MODE 7</td>
+              <td>AdAstra</td>
+              <td>
+                Mature SCADA/industrial control platform, with a large number of drivers and
+                extensive use in the energy sector.
+              </td>
+            </tr>
+            <tr>
+              <td>MasterSCADA 4D</td>
+              <td>MPS SOFT / IEK DIGITAL</td>
+              <td>
+                Modern platform supporting Russian operating systems and listed in the Russian
+                software registry.
+              </td>
+            </tr>
+            <tr>
+              <td>SCADA КРУГ-2000</td>
+              <td>NPF KRUG</td>
+              <td>Established Russian SCADA platform for industry and energy.</td>
+            </tr>
+            <tr>
+              <td>UNLIM SCADA / Check Pro</td>
+              <td>PSM + UNLIM</td>
+              <td>
+                Focused on autonomous power plants, including diesel and gas-piston generation,
+                and distributed generation.
+              </td>
+            </tr>
+            <tr>
+              <td>ETRO Molniya hardware-software complex</td>
+              <td>Trade House Elektroagregat</td>
+              <td>
+                Monitoring and control of diesel and gas-piston generator sets; experience with
+                facilities containing multiple units.
+              </td>
+            </tr>
+            <tr>
+              <td>Monitor Electric</td>
+              <td>Monitor Electric</td>
+              <td>
+                Monitoring and control of energy facilities. The minimum viable configuration
+                requires clarification.
+              </td>
+            </tr>
+            <tr>
+              <td>∀Platform</td>
+              <td>EnergyNet / National Technology Initiative</td>
+              <td>
+                DER integration and analytics. Public information on maturity and pricing for
+                small customers is limited.
+              </td>
+            </tr>
+            <tr>
+              <td>Equipment manufacturers' solutions</td>
+              <td>ComAp, DEIF, Caterpillar, MWM, Jenbacher, and others</td>
+              <td>
+                Proprietary monitoring systems, often providing API, Modbus, or OPC interfaces
+                as data sources for an external platform.
+              </td>
+            </tr>
+            <tr>
+              <td>Other Russian software-registry products</td>
+              <td>
+                Rakurs RSP, Simple-Scada, IntraSCADA, OIK Dispatcher, KASKAD, and others
+              </td>
+              <td>
+                Selection depends on scale, operating system, certification requirements, and
+                drivers for the installed equipment.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ========== 5. OPEN SOURCE ========== -->
+      <section>
+        <h3>5. Russian and International Open-Source Solutions</h3>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Solution</th>
+              <th>Type / License</th>
+              <th>Preliminary applicability</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Rapid SCADA</td>
+              <td>Russia; Apache 2.0 + commercial extensions; registry No. 5650</td>
+              <td>
+                One of the more realistic candidates: web-based, unlimited tags, and experience
+                with diesel and gas-piston generation. Drivers require verification.
+              </td>
+            </tr>
+            <tr>
+              <td>OpenEMS</td>
+              <td>International EMS; AGPL / EPL</td>
+              <td>
+                Strong in distributed energy resources, storage, and time-of-use applications.
+                Requires localization and adaptation for Russia.
+              </td>
+            </tr>
+            <tr>
+              <td>OpenSCADA</td>
+              <td>Modular SCADA; GPL/LGPL</td>
+              <td>
+                Flexible architecture; requires strong in-house expertise. Not to be confused
+                with Eclipse SCADA / NeoSCADA.
+              </td>
+            </tr>
+            <tr>
+              <td>Eclipse SCADA / NeoSCADA</td>
+              <td>Eclipse IoT; separate projects</td>
+              <td>
+                Different technology stack and community; current status and support should be
+                checked independently.
+              </td>
+            </tr>
+            <tr>
+              <td>ScadaBR / Scada-LTS</td>
+              <td>Java SCADA; GPL</td>
+              <td>Potentially suitable for small facilities and prototyping.</td>
+            </tr>
+            <tr>
+              <td>OSHMI</td>
+              <td>HMI/SCADA; GPL; IEC 104/61850, DNP3</td>
+              <td>Of interest where telemechanics requirements are substantial.</td>
+            </tr>
+            <tr>
+              <td>FUXA</td>
+              <td>Web HMI/SCADA</td>
+              <td>A rapid visualization layer on top of a data-acquisition system.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>
+          The licenses, maturity, and current status of each project require separate
+          verification at the time of selection. A hybrid stack — an open-source core combined
+          with commercial or custom drivers and analytics — may often be more realistic than
+          either a purely open-source or a purely commercial platform.
+        </p>
+      </section>
+
+      <!-- ========== 6. MAPPING AND SELECTION CRITERIA ========== -->
+      <section>
+        <h3>6. Problem-to-Solution Matrix and Selection Criteria</h3>
+
+        <p>
+          The matrix indicates which classes of solutions could potentially address each group
+          of problems and where gaps may remain. It is not a product ranking.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Problem</th>
+              <th>Potential solution</th>
+              <th>Comment</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Different manufacturers, controllers, and protocols</td>
+              <td>
+                SCADA drivers; equipment manufacturers' APIs, Modbus, and OPC; OPC UA / MQTT
+                gateways
+              </td>
+              <td>
+                The risk is that a ready-made driver may not exist. The integrator is responsible
+                for making the interfaces work together.
+              </td>
+            </tr>
+            <tr>
+              <td>No unified view of asset status</td>
+              <td>
+                Mature SCADA/HMI platforms such as Rapid SCADA, MasterSCADA, TRACE MODE, UNLIM,
+                ETRO Molniya, and others
+              </td>
+              <td>
+                The value lies in data completeness and consistency, not in an attractive
+                dashboard.
+              </td>
+            </tr>
+            <tr>
+              <td>Manual or fragmented data collection</td>
+              <td>Unified data acquisition based on SCADA/EMS and gateways</td>
+              <td>This requires project engineering, not merely a software license.</td>
+            </tr>
+            <tr>
+              <td>Risk of data loss and difficulty restoring history</td>
+              <td>
+                Log and historical-data storage, redundancy, and retention policies
+              </td>
+              <td>These requirements should be built into the architecture from the outset.</td>
+            </tr>
+            <tr>
+              <td>Opaque generation cost</td>
+              <td>
+                An analytical layer on top of historical data; customer-specific reporting
+              </td>
+              <td>A weak point of many SCADA systems used on their own.</td>
+            </tr>
+            <tr>
+              <td>Comparison with external electricity supply</td>
+              <td>Analytics and metering using an agreed methodology and tariff data</td>
+              <td>
+                An indicative gas-piston generation cost cannot be compared with the grid tariff
+                without accounting for the full cost structure.
+              </td>
+            </tr>
+            <tr>
+              <td>Balancing and load allocation recommendations</td>
+              <td>EMS or analytics on top of monitoring, providing recommendations to operators</td>
+              <td>Automatic control is a separate stage (see Section 3.3).</td>
+            </tr>
+            <tr>
+              <td>Information exchange with the grid operator</td>
+              <td>
+                Industrial systems; export of industry-standard formats; custom integration
+              </td>
+              <td>
+                Only where a confirmed need exists and after the applicable regulatory
+                requirements have been verified.
+              </td>
+            </tr>
+            <tr>
+              <td>Scaling across multiple facilities</td>
+              <td>Distributed SCADA/EMS and a unified data model</td>
+              <td>
+                Reducing the marginal cost of connecting the next facility is a key economic
+                argument for the architecture.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p><strong>Product and technology-stack selection criteria:</strong></p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Criterion</th>
+              <th>What to verify</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Functionality</td>
+              <td>Which tasks can be covered without customization?</td>
+            </tr>
+            <tr>
+              <td>Compatibility</td>
+              <td>Support for the specific generator sets, controllers, and protocols installed at the facility.</td>
+            </tr>
+            <tr>
+              <td>Extensibility</td>
+              <td>Ability to develop drivers, modules, and adapters.</td>
+            </tr>
+            <tr>
+              <td>Openness</td>
+              <td>API, SDK, source code, and data-export capabilities.</td>
+            </tr>
+            <tr>
+              <td>Licensing</td>
+              <td>Cost, restrictions, and rights to custom-developed modules.</td>
+            </tr>
+            <tr>
+              <td>Operations and maintenance</td>
+              <td>Support, updates, redundancy, and diagnostics.</td>
+            </tr>
+            <tr>
+              <td>Security</td>
+              <td>
+                OT/IT separation, access control, logging, and independence of the equipment's
+                native control systems.
+              </td>
+            </tr>
+            <tr>
+              <td>TCO (5–10 years)</td>
+              <td>Implementation and ownership costs over the selected planning horizon.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ========== 7. GOVERNMENT SUPPORT ========== -->
+      <section>
+        <h3>7. Government Programs and Incentives</h3>
+
+        <p>
+          The following are areas that could potentially reduce implementation costs. This is a
+          list for further investigation, not a catalogue of programs already confirmed to be
+          available. Specific programs, eligibility conditions, and beneficiary categories must
+          be checked and updated at the time of a project.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Area</th>
+              <th>Potential relevance</th>
+              <th>Status in this document</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Russian software registry</td>
+              <td>
+                Procurement preferences and requirements for critical information
+                infrastructure (CII); may reduce regulatory risks.
+              </td>
+              <td>A baseline filter when selecting a platform.</td>
+            </tr>
+            <tr>
+              <td>Software and industrial-control import substitution</td>
+              <td>
+                Potential incentives and grants from the Ministry of Digital Development, the
+                Ministry of Industry and Trade, and other institutions.
+              </td>
+              <td>Requires checking current calls and regional conditions.</td>
+            </tr>
+            <tr>
+              <td>Energy efficiency / Best Available Techniques (BAT)</td>
+              <td>
+                A possible basis for justifying investment in monitoring as a tool for reducing
+                specific operating costs.
+              </td>
+              <td>Useful for a feasibility study; specific measures remain to be verified.</td>
+            </tr>
+            <tr>
+              <td>Regional SME and industrial support</td>
+              <td>Subsidies for digitalization and preferential loans.</td>
+              <td>Depends on the region.</td>
+            </tr>
+            <tr>
+              <td>Regulatory data-exchange requirements</td>
+              <td>Information-exchange obligations may create demand for solutions.</td>
+              <td>Legal and technical verification is mandatory.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ========== 8. FINANCIAL MODELS ========== -->
+      <section>
+        <h3>8. Financial Models and Total Cost of Ownership</h3>
+
+        <p>
+          The business case should be based on measurable effects. It is important to distinguish
+          savings that can be directly demonstrated in a pilot from effects in the form of future
+          costs avoided, such as duplicated systems, manual work, or downtime.
+        </p>
+
+        <p>
+          <strong>Potential sources of value to be tested at a facility:</strong>
+        </p>
+
+        <ul>
+          <li>Reduced manual data collection and reconciliation (staff hours × labor rate).</li>
+          <li>
+            Reduced specific fuel consumption or improved capacity utilization, where a reliable
+            baseline is available.
+          </li>
+          <li>Reduced unplanned downtime (cost per hour of downtime × hours avoided).</li>
+          <li>
+            Reduced marginal cost of connecting the next facility through a standardized
+            architecture.
+          </li>
+          <li>
+            Comparison of the TCO of a fragmented architecture with that of a unified
+            architecture over a 5–10-year horizon.
+          </li>
+        </ul>
+
+        <p>
+          The cost of in-house generation must not be compared automatically with the tariff for
+          external electricity supply. An indicative figure of around RUB 3/kWh refers to the
+          cost of generation by a gas-piston unit, not to the price of grid electricity. The
+          cost structures on both sides must be explicitly taken into account.
+        </p>
+
+        <p><strong>The time-horizon trade-off.</strong></p>
+
+        <p>
+          At every stage, there is a temptation to maximize immediate efficiency: choose the
+          cheapest local solution, postpone integration, and avoid establishing a common data
+          model. This transfers costs into the future and may increase them. The alternative is
+          to make moderate additional architectural investments now in order to reduce the
+          marginal cost of connecting subsequent facilities and the cost of ownership over the
+          medium and long term. The choice between these approaches should be explicit and
+          agreed with the customer.
+        </p>
+      </section>
+
+      <!-- ========== 9. PHASED IMPLEMENTATION ========== -->
+      <section>
+        <h3>9. Phased Implementation</h3>
+
+        <p>
+          A phased approach reduces complexity and initial cost. Each stage should deliver an
+          independently measurable result. For the first project, the recommended scope is
+          monitoring and analytical recommendations; automated control should be considered
+          only after a separate assessment.
+        </p>
+
+        <h4>Stage 1. Assessment and Architecture</h4>
+        <p>
+          Map equipment and data sources, determine regulatory status, select a technology stack
+          against the defined criteria, and estimate costs. Deliverables: technical
+          specification and architecture.
+        </p>
+
+        <h4>Stage 2. Data Collection and Monitoring</h4>
+        <p>
+          Unified status dashboard, alarms, and operating history. The native equipment control
+          systems remain independent.
+        </p>
+
+        <h4>Stage 3. Descriptive Analytics</h4>
+        <p>
+          Actual generation cost, energy balance, and fuel consumption, calculated using an
+          agreed methodology.
+        </p>
+
+        <h4>Stage 4. Diagnostics and Maintenance</h4>
+        <p>
+          Detection of deviations and maintenance planning based on actual operating data.
+        </p>
+
+        <h4>Stage 5. Operating-Mode Recommendations</h4>
+        <p>
+          Load allocation and use of energy storage systems, where available, with
+          recommendations provided to the operator.
+        </p>
+
+        <h4>Stage 6. External Integration and Scaling</h4>
+        <p>
+          Information exchange with the grid operator or System Operator, and connection of
+          additional facilities — only where a confirmed need exists.
+        </p>
+
+        <p><strong>Information security:</strong></p>
+
+        <ul>
+          <li>separation of operational technology (OT) and corporate IT environments;</li>
+          <li>local operation remains possible if external connectivity is lost;</li>
+          <li>role-based access control and logging;</li>
+          <li>
+            native equipment control systems remain independent of the analytical platform.
+          </li>
+        </ul>
+      </section>
+
+
+    </article>
+  </body>
+</html>
