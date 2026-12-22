@@ -1,0 +1,484 @@
+---
+layout: post
+title: 'The AI engineering paradox: productivity gains, skill erosion, and a sustainable model'
+date: '2026-12-22'
+author: Gelassen
+tags: AI, engineering, productivity, skills
+modified_time: '2026-12-22'
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href=".css/general.css">
+</head>
+<body>
+    <article>
+        <section>
+            <h3>Introduction</h3>
+            <p>
+                The rapid development of AI capabilities is changing software engineering and the broader
+                technology industry. Models can write code, analyse systems, generate documentation,
+                investigate problems, and coordinate complex workflows. Their ability to perform useful work is
+                genuinely impressive.
+            </p>
+            <p>
+                Yet I believe we need to be careful when extrapolating from these achievements to the idea of
+                fully autonomous engineering.
+            </p>
+            <p>
+                There are two fundamentally different ways to understand the role of AI in engineering.
+            </p>
+            <p>
+                I see AI as an exoskeleton for human intelligence: a tool that extends our cognitive capabilities,
+                increases our productivity, and allows us to tackle problems that would otherwise require
+                significantly more time and resources.
+            </p>
+            <p>
+                Another approach treats AI as a robot to which we can delegate increasingly large portions of
+                our work. In this model, humans define objectives, assign tasks, and inspect the results, while AI
+                agents perform most of the actual engineering.
+            </p>
+            <p>
+                This is not simply a difference in workflow preferences. It represents two different views of
+                the future role of human expertise.
+            </p>
+        </section>
+
+        <section>
+            <h3>1. The difference between augmenting intelligence and delegating work</h3>
+            <p>
+                When AI acts as an exoskeleton for intelligence, the engineer remains the primary
+                problem-solver. AI helps explore alternatives, analyse information, generate implementations,
+                automate routine operations, and accelerate experimentation.
+            </p>
+            <p>
+                The engineer uses these capabilities while retaining an understanding of the problem, the
+                system, and the decisions being made.
+            </p>
+            <p>
+                In an agent-driven model, the distribution of responsibilities changes. AI agents become
+                the primary executors. Humans increasingly focus on defining tasks, coordinating agents, and
+                validating their output.
+            </p>
+            <p>
+                Both approaches can improve productivity. However, they have different implications for
+                professional competence, engineering responsibility, and the long-term reliability of technical
+                systems.
+            </p>
+            <p>The central question is:</p>
+            <blockquote>
+                Can a person reliably supervise engineering work that they are no longer capable of
+                performing independently?
+            </blockquote>
+            <p>
+                This question becomes particularly important as the complexity and autonomy of AI-driven
+                workflows increase.
+            </p>
+        </section>
+
+        <section>
+            <h3>2. Engineering competence requires continuous practice</h3>
+            <p>
+                Engineering expertise is not simply a collection of facts that can be acquired once and
+                subsequently used to evaluate other people's work.
+            </p>
+            <p>
+                It is a practical capability developed and maintained through continuous engagement with
+                engineering problems.
+            </p>
+            <p>It requires:</p>
+            <ul>
+                <li>Designing systems and evaluating architectural alternatives.</li>
+                <li>Investigating failures and identifying their underlying causes.</li>
+                <li>Understanding the constraints and limitations of technologies.</li>
+                <li>Making decisions under incomplete information.</li>
+                <li>Implementing solutions and dealing with their consequences.</li>
+                <li>Learning from mistakes and refining engineering judgement.</li>
+            </ul>
+            <p>
+                There is a substantial difference between knowing how a system should work and being able to
+                independently determine why it does not work.
+            </p>
+            <p>
+                Consider a developer who delegates the implementation of a software component to an AI
+                agent. The agent writes the code, executes tests, fixes errors, and eventually produces a pull
+                request. The developer reviews the resulting changes.
+            </p>
+            <p>
+                The developer may understand the final implementation, but they have not necessarily
+                experienced the engineering process that produced it. They may not have explored alternative
+                designs, encountered implementation difficulties, or developed an intuitive understanding of
+                the underlying constraints.
+            </p>
+            <p>
+                If this becomes the dominant working model, the engineer may gradually accumulate
+                experience in managing agents while losing practical experience in engineering itself.
+            </p>
+            <p>
+                The consequences might not be immediately visible, particularly when the resulting systems
+                appear to work.
+            </p>
+            <p>
+                Individual productivity can increase while the individual's ability to remain a competent
+                engineer gradually decreases.
+            </p>
+            <p>
+                This is a form of professional skill erosion that deserves serious attention.
+            </p>
+        </section>
+
+        <section>
+            <h3>3. The automation paradox: losing the ability to handle exceptional situations</h3>
+            <p>
+                We have encountered similar problems in other areas of technology.
+            </p>
+            <p>
+                Automation in aviation, for example, has improved operational efficiency and reduced the need
+                for continuous manual intervention. However, when automated systems fail, operators may
+                have to deal with situations they have not encountered in practice for a long time.
+            </p>
+            <p>
+                Software engineering presents a potentially more complicated version of this problem.
+            </p>
+            <p>
+                An AI-generated defect may be difficult to identify, and its consequences may only become
+                visible under specific conditions. The system itself may be sufficiently complex that the
+                engineer no longer has a complete understanding of its implementation.
+            </p>
+            <p>
+                The more work we delegate, the less direct experience we gain. Yet the remaining human
+                responsibility may increasingly involve exceptional situations that demand the highest level of
+                expertise.
+            </p>
+            <p>
+                This creates a paradox: the more successfully we automate routine engineering work, the less
+                prepared engineers may become to handle the failures of that automation.
+            </p>
+            <p>
+                It is therefore not enough to retain a human approval step. We must also preserve the human
+                capability required to make that approval meaningful.
+            </p>
+        </section>
+
+        <section>
+            <h3>4. AI-generated code is fundamentally different from traditional engineering abstractions</h3>
+            <p>
+                There is another important distinction between AI and earlier generations of engineering
+                automation.
+            </p>
+            <p>
+                Throughout the history of technology, engineers have increasingly relied on abstractions. Most
+                software developers do not understand semiconductor physics in detail. Most application
+                engineers do not need to understand every instruction executed by a processor.
+            </p>
+            <p>
+                This division of knowledge is possible because lower layers of the technology stack provide
+                relatively well-defined interfaces and predictable behaviour.
+            </p>
+            <p>
+                Physical systems are not perfect, of course. Components have tolerances, operating limits, and
+                failure probabilities. Nevertheless, their properties can often be measured, tested, and
+                described with considerable precision.
+            </p>
+            <p>
+                Generative AI introduces a different kind of abstraction.
+            </p>
+            <p>
+                Its output is probabilistic rather than guaranteed by a deterministic specification. Models can
+                produce solutions that are convincing, internally consistent, and professionally presented while
+                still containing fundamental errors.
+            </p>
+            <p>
+                This creates a significant difference between using a reliable abstraction and delegating
+                reasoning to a probabilistic system.
+            </p>
+            <p>
+                When an engineer relies on a hardware component, they can generally work with its
+                documented characteristics and established operating limits. When relying on an AI-generated
+                implementation, they must also consider whether the reasoning behind that implementation is
+                valid.
+            </p>
+            <p>The problem is not merely that AI makes mistakes.</p>
+            <p>
+                The problem is that AI can produce plausible mistakes that require a higher level of expertise to
+                identify than was required to generate them.
+            </p>
+            <p>
+                This makes verification particularly challenging.
+            </p>
+            <p>
+                A successful compilation, a passing test suite, or an internally consistent explanation does not
+                necessarily establish that an implementation is correct. Tests can be incomplete, assumptions
+                can be wrong, and an agent can make the same conceptual mistake when writing both the
+                implementation and its tests.
+            </p>
+            <p>
+                Independent verification is therefore essential.
+            </p>
+        </section>
+
+        <section>
+            <h3>5. The economics of AI-assisted engineering</h3>
+            <p>
+                Despite these concerns, I do not believe that avoiding AI is a viable strategy.
+            </p>
+            <p>
+                AI genuinely accelerates development and reduces certain costs. Organisations that refuse to
+                adopt it may lose competitiveness against those that use it effectively.
+            </p>
+            <p>
+                The question is no longer whether we should use AI, but how we should use it.
+            </p>
+            <p>
+                However, the economic benefits of AI are often evaluated too narrowly.
+            </p>
+            <p>
+                A common assumption is that if an AI agent can generate code faster and cheaper than a
+                human developer, the cost of development decreases accordingly.
+            </p>
+            <p>This overlooks several important cost components:</p>
+            <ul>
+                <li>Generation: the cost of producing the initial implementation.</li>
+                <li>Verification: the cost of establishing that the implementation is correct.</li>
+                <li>Integration: the cost of incorporating it into the existing system.</li>
+                <li>Failure: the expected cost of defects, security vulnerabilities, and incorrect decisions.</li>
+                <li>Maintenance: the cost of understanding, modifying, and supporting the resulting system.</li>
+            </ul>
+            <p>
+                The relevant economic metric is not the cost or speed of generating code. It is the cost of
+                obtaining a verified, integrated, maintainable engineering result.
+            </p>
+            <p>
+                For example, an AI agent might generate thousands of lines of code in an hour. But a qualified
+                engineer may need considerably longer to understand the implementation, verify its
+                assumptions, and establish that it meets the requirements.
+            </p>
+            <p>
+                In some situations, the cost of verification may become disproportionate to the cost of
+                generation.
+            </p>
+            <p>
+                In others, the engineer may lack sufficient knowledge to perform the verification at all.
+            </p>
+            <p>
+                In that case, we have not eliminated engineering work. We have transferred it from
+                implementation to supervision and verification, while potentially introducing additional
+                technical debt.
+            </p>
+            <p>
+                The productivity equation must therefore include the entire lifecycle of the result, not just the
+                speed of its creation.
+            </p>
+        </section>
+
+        <section>
+            <h3>6. A sustainable model: AI-augmented engineering</h3>
+            <p>
+                I believe a more sustainable approach is to distinguish between three complementary areas of
+                engineering activity.
+            </p>
+
+            <h4>The engineering core</h4>
+            <p>
+                This includes architecture, critical technical decisions, complex troubleshooting, system-level
+                reasoning, and responsibility for the final solution. AI can assist with research, modelling,
+                alternative designs, and implementation. However, humans must retain the knowledge and
+                practical capability to make and evaluate critical decisions.
+            </p>
+
+            <h4>The production layer</h4>
+            <p>
+                This includes implementation, routine testing, documentation, refactoring, code exploration,
+                and other activities that can be delegated to AI with an appropriate level of supervision. The
+                degree of autonomy should depend on the risk, reversibility, and verifiability of the task. There
+                is little reason to require the same level of human involvement for generating a draft document
+                as for changing a security-critical component or modifying a production database.
+            </p>
+
+            <h4>The competence-development layer</h4>
+            <p>
+                This is perhaps the most easily overlooked part.
+            </p>
+            <p>
+                Engineers must continue to solve problems independently, learn technologies, experiment, and
+                maintain practical experience across the technology stack.
+            </p>
+            <p>
+                This should not be treated as optional educational activity that can be sacrificed whenever
+                productivity targets become more important.
+            </p>
+            <p>
+                It is an investment in the organisation's ability to understand and control its own systems.
+            </p>
+            <p>
+                For critical components, I would deliberately preserve opportunities for independent
+                implementation and diagnosis. Engineers should periodically work without AI assistance,
+                reproduce important decisions, and demonstrate that they can independently investigate and
+                resolve problems.
+            </p>
+            <p>
+                This does not mean rejecting AI or returning to manual development as the default. It means
+                ensuring that the use of AI does not eliminate the expertise required to use it responsibly.
+            </p>
+        </section>
+
+        <section>
+            <h3>7. Engineering responsibility cannot be delegated</h3>
+            <p>
+                There is a distinction between delegating operations and delegating responsibility.
+            </p>
+            <p>
+                AI can generate code, execute tests, investigate issues, and propose architectural changes. It
+                can even perform these activities with a considerable degree of autonomy.
+            </p>
+            <p>
+                But the organisation remains responsible for the systems it builds and operates.
+            </p>
+            <p>
+                That responsibility cannot be transferred to a model.
+            </p>
+            <p>For this reason, I would distinguish between two principles:</p>
+            <ul>
+                <li>AI may be entrusted with the execution of engineering operations.</li>
+                <li>
+                    Humans must retain the practical ability to understand, evaluate, and take responsibility
+                    for the resulting systems.
+                </li>
+            </ul>
+            <p>
+                This does not necessarily mean that every engineer must understand every detail of every
+                technology. Modern engineering is too broad for that.
+            </p>
+            <p>
+                However, an engineer responsible for a system must understand its relevant layers sufficiently
+                well to investigate problems, evaluate decisions, and recognise when the available evidence
+                is inadequate.
+            </p>
+            <p>
+                The goal should not be universal knowledge of the entire technology stack. It should be
+                sufficient depth of practical competence to maintain meaningful engineering control.
+            </p>
+        </section>
+
+        <section>
+            <h3>8. Can organisations measure and preserve engineering competence?</h3>
+            <p>
+                If preserving human expertise is important, it should become an explicit part of engineering
+                management.
+            </p>
+            <p>
+                It may be possible to introduce practical mechanisms such as:
+            </p>
+            <ul>
+                <li>Maintaining a reasonable share of independent engineering work.</li>
+                <li>Requiring engineers to understand and reproduce critical decisions made by AI agents.</li>
+                <li>
+                    Evaluating the ability to diagnose failures without relying on the same agent that produced
+                    the implementation.
+                </li>
+                <li>Using independent verification for high-risk changes.</li>
+                <li>
+                    Periodically testing the ability to implement or modify critical components without AI
+                    assistance.
+                </li>
+                <li>
+                    Tracking not only delivery speed but also defect rates, verification costs, maintenance
+                    effort, and the team's ability to recover from failures.
+                </li>
+            </ul>
+            <p>
+                These mechanisms should not become bureaucratic requirements applied indiscriminately to
+                every task.
+            </p>
+            <p>
+                Their purpose is to preserve the organisation's engineering capability as its production model
+                changes.
+            </p>
+            <p>
+                A company that becomes highly productive through AI but gradually loses the ability to
+                understand and maintain its own systems may be creating a serious long-term business risk.
+            </p>
+        </section>
+
+        <section>
+            <h3>9. The question is not whether AI will replace engineers</h3>
+            <p>
+                I do not know whether AI models will become sufficiently reliable to perform complex
+                engineering tasks autonomously without significant human intervention.
+            </p>
+            <p>
+                Their capabilities are developing rapidly, and it would be premature to make definitive
+                predictions about their long-term limitations.
+            </p>
+            <p>
+                Perhaps future systems will provide much stronger guarantees of correctness, more reliable
+                reasoning, and better mechanisms for independent verification.
+            </p>
+            <p>
+                But we should not build today's engineering practices around assumptions about capabilities
+                that have not yet been demonstrated.
+            </p>
+            <p>
+                There is also a broader question: even if AI becomes capable of performing most engineering
+                operations, what happens to the human expertise needed to understand the resulting systems?
+            </p>
+            <p>
+                The answer cannot be simply that we will retain a person somewhere in the approval chain.
+            </p>
+            <p>
+                A human reviewer who has lost the ability to independently evaluate the work is not an
+                effective validation layer.
+            </p>
+            <p>
+                The ability to exercise engineering judgement must be actively maintained.
+            </p>
+        </section>
+
+        <section>
+            <h3>Conclusion: Technology should extend human capabilities, not make them obsolete</h3>
+            <p>
+                AI is an extraordinary technological development. It creates opportunities to increase
+                productivity, explore more alternatives, reduce routine work, and tackle problems that
+                previously required substantially greater resources.
+            </p>
+            <p>
+                We should use these opportunities.
+            </p>
+            <p>
+                But there is a difference between making engineers more productive and making engineering
+                expertise less necessary.
+            </p>
+            <p>
+                I see AI primarily as an exoskeleton for human intelligence: a tool that allows us to extend our
+                capabilities while remaining responsible for the systems we create.
+            </p>
+            <p>
+                The challenge is to capture the economic benefits of autonomous execution without losing the
+                human expertise required to understand, verify, and maintain the results.
+            </p>
+            <p>
+                The most sustainable engineering model may therefore be neither fully manual development
+                nor fully autonomous agent-driven development.
+            </p>
+            <p>
+                It may be a model in which AI performs an increasing share of execution, while humans
+                deliberately preserve the knowledge, practical experience, and judgement necessary to remain
+                genuine engineers.
+            </p>
+            <blockquote>
+                We should automate engineering work wherever it makes sense. But we should not automate
+                away the engineer.
+            </blockquote>
+        </section>
+        <section>
+            A few related publications: <br>
+
+            <a href="https://gelassen.github.io/2026/06/19/artificial-intelligence-in-education-and-management.html">Artificial Intelligence in education and management: strategic framework, risks, and practical implications</a> <br>
+            <a href="https://gelassen.github.io/2025/12/20/cognitive-risks-of-using-ai-and-how-to-mitigate-them.html">Cognitive risks of using AI and how to mitigate them</a> <br>
+            <a href="https://gelassen.github.io/2026/08/18/a-memorandum-to-the-world-technology-must-not-outrun-humanity.html">A Memorandum to the World: technology must not outrun humanity</a> <br>
+        </section>
+    </article>
+</body>
+</html>
